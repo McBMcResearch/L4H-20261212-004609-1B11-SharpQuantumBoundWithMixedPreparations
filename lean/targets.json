@@ -24,6 +24,30 @@
           "value": "这个问题量化了在两个模三和都必须隐藏时，量子制备能够把双三值随机访问码的成功概率提高到什么程度。"
         }
       },
+      "review": {
+        "boundary_cases": "Dimension one is allowed, as are rank-deficient preparations and zero measurement effects. Each residue has three inputs for either coefficient. The strict tolerance condition applies for every positive tolerance and accommodates suprema that need not be attained.",
+        "correspondence": {
+          "conclusion": "The answer is an explicit exact real value. The formal certificate has two parts. All feasible scores are at most the candidate and a feasible score strictly exceeds the candidate minus any positive real tolerance.",
+          "correspondence": "The normalized residue mixtures in the manuscript have a common factor of one third, so equality against the zero residue in Lean expresses all three mixtures agreeing for each sum. Real parts in the score preserve the Born traces, which are real for Hermitian factors.",
+          "definitions": "Definition Five supplies density operators, positive operator-valued measurements, and operator equality for equivalent mixtures. The Born rule on page four turns every correct outcome into a trace, and Equation Thirty-Three averages these traces.",
+          "hypotheses": "For each positive finite dimension there are nine trace-one Hermitian positive semidefinite preparations and two arbitrary complete measurements, each with three positive semidefinite effects. For each of the two modular sums the three conditional uniform state mixtures coincide.",
+          "reviewer": "site-review-0X5GCxP6wWcH1rMUyOi4FHC_-R_IyAvzpGu_pdSbP4k",
+          "scope": "The proposition checks the upper and approximation conditions for a real candidate. An explicit exact evaluation independently of the supremum definition belongs to the solution submission. If the source is read as allowing trace-class states on general Hilbert spaces, simultaneous finite-rank compression with common trace compensation preserves both mixture equalities and approximates the finite list of Born terms, so the supremum is unchanged.",
+          "source_statement": "Footnote seven on page seven of the fixed preprint explicitly asks for the tight quantum bound on the success score in Equation Thirty-Three. The preceding paragraph identifies the two concealed modular sums and explains the advantage of allowing mixed preparations."
+        },
+        "dependencies": "The target imports Mathlib and defines its positivity, measurements, residue sums, score, and feasibility locally. The mathematical source is Definition Five, the Born rule on page four, and the HTMB scenario on page seven. The related pure-state theorem and numerical estimates carry background credit.",
+        "domains": "The shared quantum dimension is an arbitrary positive natural number. Preparations and effects are complex matrices. Input pairs and outcomes use residues modulo three. Scores, the candidate optimum, and positive tolerances are real.",
+        "evidence": {
+          "audit_sha256": "6df82095449792a754da31dee0decf2f153fa09a9f9e1ff915c8ff34efa3e92a",
+          "owner_pull_request": 1,
+          "proposal_sha256": "1fd6892e0be03b3a00371f24111f0a40817f9a324be66785a31a145fb26af18b"
+        },
+        "nonvacuity": "In dimension one take every preparation to be the scalar one and use each of three effects equal to one third in both measurements. Both partition conditions hold and the score is one third. Each Born term is a probability, so the feasible scores are bounded above by one.",
+        "preparer": "site-publication-82f72199e6ad40915086b9479de0d3fa2e65075c",
+        "reviewer": "site-review-0X5GCxP6wWcH1rMUyOi4FHC_-R_IyAvzpGu_pdSbP4k",
+        "source_sha256": "3525d6a17c62b01284dbbf064f06a12a1bc4fda785112d129777d9be379aad2c",
+        "target_digest": "2aeef06516383ace3a5d3b80d09cf5908e930af744b5e65f610ad6a2648148a4"
+      },
       "source": {
         "authors": [
           "Armin Tavakoli",
@@ -37,7 +61,7 @@
         "revision": "82f72199e6ad40915086b9479de0d3fa2e65075c",
         "sha256": "3525d6a17c62b01284dbbf064f06a12a1bc4fda785112d129777d9be379aad2c"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "2aeef06516383ace3a5d3b80d09cf5908e930af744b5e65f610ad6a2648148a4"
     }
   }
