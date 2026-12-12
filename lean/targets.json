@@ -9,5 +9,36 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-004609-1B11-SharpQuantumBoundWithMixedPreparations",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Determine the exact least upper bound $B$ of the Hameedi–Tavakoli–Marques–Bourennane score $A_{\\mathrm{HTMB}}$ over all quantum models described below, allowing arbitrary mixed preparations and arbitrary positive finite dimension. Give an explicit exact value for $B$ and prove both that every feasible model has score at most $B$ and that for every $\\varepsilon>0$ some feasible model has score greater than $B-\\varepsilon$.",
+          "title": "Sharp quantum bound for the Hameedi–Tavakoli–Marques–Bourennane score with mixed preparations",
+          "value": "This asks how much the success probability of a two-trit random access code can increase under quantum preparations when two modular sums must remain hidden."
+        },
+        "zh": {
+          "statement": "求下述所有量子模型的哈米迪–塔瓦科利–马尔克斯–布尔南得分 $A_{\\mathrm{HTMB}}$ 的精确最小上界 $B$，允许任意混态制备和任意有限正维数。给出 $B$ 的明确精确值，并证明每个可行模型的得分都至多为 $B$，且对每个 $\\varepsilon>0$ 都有一个可行模型的得分严格大于 $B-\\varepsilon$。",
+          "title": "允许混态制备时哈米迪–塔瓦科利–马尔克斯–布尔南不等式得分的紧量子上界",
+          "value": "这个问题量化了在两个模三和都必须隐藏时，量子制备能够把双三值随机访问码的成功概率提高到什么程度。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Armin Tavakoli",
+          "Emmanuel Zambrini Cruzeiro",
+          "Roope Uola",
+          "Alastair A. Abbott"
+        ],
+        "locator": "Page seven, section four, subsection B, Mixed states as resources for quantum contextuality, footnote seven and equation thirty-three. The quantum-model conditions are in definition five on page three.",
+        "path": "README.md",
+        "prior_credit": "Hameedi, Tavakoli, Marques, and Bourennane introduced the communication game and gave a six-dimensional quantum strategy cited by the source paper. Tavakoli, Zambrini Cruzeiro, Uola, and Abbott reported a numerical upper bound and posed the sharp-bound question.",
+        "revision": "82f72199e6ad40915086b9479de0d3fa2e65075c",
+        "sha256": "3525d6a17c62b01284dbbf064f06a12a1bc4fda785112d129777d9be379aad2c"
+      },
+      "state": "preparing",
+      "target_digest": "2aeef06516383ace3a5d3b80d09cf5908e930af744b5e65f610ad6a2648148a4"
+    }
+  }
 }
