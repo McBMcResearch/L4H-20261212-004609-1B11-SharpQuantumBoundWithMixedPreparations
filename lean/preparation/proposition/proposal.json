@@ -1,0 +1,114 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $T=\\mathbb Z/3\\mathbb Z$. For any positive integer $d$, the nine preparations are complex $d$-dimensional density matrices $\\rho_{x_1,x_2}$ indexed by $(x_1,x_2)\\in T^2$. Each is Hermitian positive semidefinite with trace one. The two measurements are arbitrary three-outcome positive operator-valued measures $\\{E_{b\\mid y}\\}_{b\\in T}$ for $y\\in\\{1,2\\}$, so each effect is Hermitian positive semidefinite and $\\sum_{b\\in T} E_{b\\mid y}=I_d$.",
+      "id": "hermitian-positivity",
+      "lean_fragment": "  let positive := fun (d : ℕ) (A : Matrix (Fin d) (Fin d) ℂ) =>\n    (∀ i j, A i j = star (A j i)) ∧\n      ∀ v : Fin d → ℂ,\n        0 ≤ Complex.re (Finset.sum Finset.univ (fun i =>\n          star (v i) * Finset.sum Finset.univ (fun j => A i j * v j)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $T=\\mathbb Z/3\\mathbb Z$. For any positive integer $d$, the nine preparations are complex $d$-dimensional density matrices $\\rho_{x_1,x_2}$ indexed by $(x_1,x_2)\\in T^2$. Each is Hermitian positive semidefinite with trace one. The two measurements are arbitrary three-outcome positive operator-valued measures $\\{E_{b\\mid y}\\}_{b\\in T}$ for $y\\in\\{1,2\\}$, so each effect is Hermitian positive semidefinite and $\\sum_{b\\in T} E_{b\\mid y}=I_d$.",
+      "id": "density-preparations",
+      "lean_fragment": "  let feasibleScores : Set ℝ := {s |\n    ∃ (d : ℕ) (ρ : ZMod 3 × ZMod 3 → Matrix (Fin d) (Fin d) ℂ)\n      (E₁ E₂ : ZMod 3 → Matrix (Fin d) (Fin d) ℂ),\n      0 < d ∧\n      (∀ x, positive d (ρ x) ∧ Matrix.trace (ρ x) = 1) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $T=\\mathbb Z/3\\mathbb Z$. For any positive integer $d$, the nine preparations are complex $d$-dimensional density matrices $\\rho_{x_1,x_2}$ indexed by $(x_1,x_2)\\in T^2$. Each is Hermitian positive semidefinite with trace one. The two measurements are arbitrary three-outcome positive operator-valued measures $\\{E_{b\\mid y}\\}_{b\\in T}$ for $y\\in\\{1,2\\}$, so each effect is Hermitian positive semidefinite and $\\sum_{b\\in T} E_{b\\mid y}=I_d$.",
+      "id": "two-povms",
+      "lean_fragment": "  let povm := fun (d : ℕ) (E : ZMod 3 → Matrix (Fin d) (Fin d) ℂ) =>\n    (∀ b, positive d (E b)) ∧\n      Finset.sum Finset.univ E = (1 : Matrix (Fin d) (Fin d) ℂ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each $a\\in\\{1,2\\}$, the three uniform mixtures indexed by $k\\in T$ must be equal. With the fibre condition evaluated in $T$, these mixtures are\n$$\n\\frac{1}{3}\\sum_{\\substack{(x_1,x_2)\\in T^2\\\\ x_1+a x_2=k}}\\rho_{x_1,x_2}.\n$$",
+      "id": "preparation-equivalences",
+      "lean_fragment": "      (∀ (a k : ZMod 3), (a = 1 ∨ a = 2) →\n        fibreSum d ρ a k = fibreSum d ρ a 0) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The score is the average Born probability of guessing the requested trit when the input pair and choice of trit are uniform.\n$$\nA_{\\mathrm{HTMB}}=\\frac{1}{18}\\sum_{(x_1,x_2)\\in T^2}\\sum_{y=1}^2\n\\operatorname{tr}\\!\\left(\\rho_{x_1,x_2}E_{x_y\\mid y}\\right).\n$$",
+      "id": "born-average",
+      "lean_fragment": "  let score := fun (d : ℕ) (ρ : ZMod 3 × ZMod 3 → Matrix (Fin d) (Fin d) ℂ)\n      (E₁ E₂ : ZMod 3 → Matrix (Fin d) (Fin d) ℂ) =>\n    (1 / 18 : ℝ) * Finset.sum Finset.univ (fun x =>\n      Complex.re (Matrix.trace (ρ x * E₁ x.1)) +\n      Complex.re (Matrix.trace (ρ x * E₂ x.2)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Determine the exact least upper bound $B$ of the Hameedi–Tavakoli–Marques–Bourennane score $A_{\\mathrm{HTMB}}$ over all quantum models described below, allowing arbitrary mixed preparations and arbitrary positive finite dimension. Give an explicit exact value for $B$ and prove both that every feasible model has score at most $B$ and that for every $\\varepsilon>0$ some feasible model has score greater than $B-\\varepsilon$.",
+      "id": "global-upper-bound",
+      "lean_fragment": "  ∃ bound : ℝ,\n    (∀ s ∈ feasibleScores, s ≤ bound) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Determine the exact least upper bound $B$ of the Hameedi–Tavakoli–Marques–Bourennane score $A_{\\mathrm{HTMB}}$ over all quantum models described below, allowing arbitrary mixed preparations and arbitrary positive finite dimension. Give an explicit exact value for $B$ and prove both that every feasible model has score at most $B$ and that for every $\\varepsilon>0$ some feasible model has score greater than $B-\\varepsilon$.",
+      "id": "sharpness-and-exact-answer",
+      "lean_fragment": "  ∃ bound : ℝ,\n    (∀ s ∈ feasibleScores, s ≤ bound) ∧\n    ∀ ε : ℝ, 0 < ε → ∃ s ∈ feasibleScores, bound - ε < s",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-82f72199e6ad40915086b9479de0d3fa2e65075c",
+  "reading": {
+    "en": {
+      "contribution": "Give an explicit exact optimum for arbitrary density operators and prove that it bounds every feasible score and that a feasible score comes arbitrarily close. The formal target records the two conditions for a least upper bound. The submitted solution must identify the exact value and certify it.",
+      "credit": "Armin Tavakoli, Emmanuel Zambrini Cruzeiro, Roope Uola, and Alastair A. Abbott ask for the tight quantum bound in footnote seven. Hameedi, Tavakoli, Marques, and Bourennane introduced the game and supplied the six-dimensional strategy cited there.",
+      "motivation": "How well can Bob recover a uniformly requested trit when neither of two modular sums of Alice’s inputs can be revealed? Mixed preparations permit success rates above the pure-state bound, making the unrestricted optimum a separate question.",
+      "statement": "Determine the exact least upper bound $B$ of the Hameedi–Tavakoli–Marques–Bourennane score $A_{\\mathrm{HTMB}}$ over all quantum models described below, allowing arbitrary mixed preparations and arbitrary positive finite dimension. Give an explicit exact value for $B$ and prove both that every feasible model has score at most $B$ and that for every $\\varepsilon>0$ some feasible model has score greater than $B-\\varepsilon$.",
+      "title": "Sharp quantum bound for the Hameedi–Tavakoli–Marques–Bourennane score with mixed preparations"
+    },
+    "zh": {
+      "contribution": "明确给出允许任意密度算符时的精确最优值，证明它约束所有可行得分，并证明可行得分能任意逼近它。形式目标表达最小上界的两项条件。提交的解答须给出明确的精确值及其证书。",
+      "credit": "阿明·塔瓦科利、埃马努埃尔·赞布里尼·克鲁泽罗、罗佩·乌奥拉与阿拉斯泰尔·阿博特在脚注七询问紧量子界。哈米迪、塔瓦科利、马尔克斯与布尔南提出该通信博弈，并给出文中引用的六维策略。",
+      "motivation": "发送者必须隐藏两个模三和，接收者猜中均匀指定的输入坐标的概率能有多高？混态制备可以超过纯态上界，因此允许任意密度算符时的最优值须独立确定。",
+      "statement": "求下述所有量子模型的哈米迪–塔瓦科利–马尔克斯–布尔南得分 $A_{\\mathrm{HTMB}}$ 的精确最小上界 $B$，允许任意混态制备和任意有限正维数。给出 $B$ 的明确精确值，并证明每个可行模型的得分都至多为 $B$，且对每个 $\\varepsilon>0$ 都有一个可行模型的得分严格大于 $B-\\varepsilon$。",
+      "title": "允许混态制备时哈米迪–塔瓦科利–马尔克斯–布尔南不等式得分的紧量子上界"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-004609-1B11-SharpQuantumBoundWithMixedPreparations",
+  "review_scope": {
+    "boundary_cases": "Dimension one is allowed, as are rank-deficient preparations and zero measurement effects. Each residue has three inputs for either coefficient. The strict tolerance condition applies for every positive tolerance and accommodates suprema that need not be attained.",
+    "correspondence": {
+      "conclusion": "The answer is an explicit exact real value. The formal certificate has two parts. All feasible scores are at most the candidate and a feasible score strictly exceeds the candidate minus any positive real tolerance.",
+      "correspondence": "The normalized residue mixtures in the manuscript have a common factor of one third, so equality against the zero residue in Lean expresses all three mixtures agreeing for each sum. Real parts in the score preserve the Born traces, which are real for Hermitian factors.",
+      "definitions": "Definition Five supplies density operators, positive operator-valued measurements, and operator equality for equivalent mixtures. The Born rule on page four turns every correct outcome into a trace, and Equation Thirty-Three averages these traces.",
+      "hypotheses": "For each positive finite dimension there are nine trace-one Hermitian positive semidefinite preparations and two arbitrary complete measurements, each with three positive semidefinite effects. For each of the two modular sums the three conditional uniform state mixtures coincide.",
+      "reviewer": "site-review-0X5GCxP6wWcH1rMUyOi4FHC_-R_IyAvzpGu_pdSbP4k",
+      "scope": "The proposition checks the upper and approximation conditions for a real candidate. An explicit exact evaluation independently of the supremum definition belongs to the solution submission. If the source is read as allowing trace-class states on general Hilbert spaces, simultaneous finite-rank compression with common trace compensation preserves both mixture equalities and approximates the finite list of Born terms, so the supremum is unchanged.",
+      "source_statement": "Footnote seven on page seven of the fixed preprint explicitly asks for the tight quantum bound on the success score in Equation Thirty-Three. The preceding paragraph identifies the two concealed modular sums and explains the advantage of allowing mixed preparations."
+    },
+    "dependencies": "The target imports Mathlib and defines its positivity, measurements, residue sums, score, and feasibility locally. The mathematical source is Definition Five, the Born rule on page four, and the HTMB scenario on page seven. The related pure-state theorem and numerical estimates carry background credit.",
+    "domains": "The shared quantum dimension is an arbitrary positive natural number. Preparations and effects are complex matrices. Input pairs and outcomes use residues modulo three. Scores, the candidate optimum, and positive tolerances are real.",
+    "nonvacuity": "In dimension one take every preparation to be the scalar one and use each of three effects equal to one third in both measurements. Both partition conditions hold and the score is one third. Each Born term is a probability, so the feasible scores are bounded above by one.",
+    "preparer": "site-publication-82f72199e6ad40915086b9479de0d3fa2e65075c",
+    "reviewer": "site-review-0X5GCxP6wWcH1rMUyOi4FHC_-R_IyAvzpGu_pdSbP4k",
+    "source_sha256": "3525d6a17c62b01284dbbf064f06a12a1bc4fda785112d129777d9be379aad2c",
+    "target_digest": "2aeef06516383ace3a5d3b80d09cf5908e930af744b5e65f610ad6a2648148a4"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Armin Tavakoli",
+      "Emmanuel Zambrini Cruzeiro",
+      "Roope Uola",
+      "Alastair A. Abbott"
+    ],
+    "locator": "Page seven, section four, subsection B, Mixed states as resources for quantum contextuality, footnote seven and equation thirty-three. The quantum-model conditions are in definition five on page three.",
+    "path": "README.md",
+    "prior_credit": "Hameedi, Tavakoli, Marques, and Bourennane introduced the communication game and gave a six-dimensional quantum strategy cited by the source paper. Tavakoli, Zambrini Cruzeiro, Uola, and Abbott reported a numerical upper bound and posed the sharp-bound question.",
+    "revision": "82f72199e6ad40915086b9479de0d3fa2e65075c",
+    "sha256": "3525d6a17c62b01284dbbf064f06a12a1bc4fda785112d129777d9be379aad2c"
+  },
+  "source_digest": "3525d6a17c62b01284dbbf064f06a12a1bc4fda785112d129777d9be379aad2c",
+  "sources": {
+    "README.md": {
+      "sha256": "3525d6a17c62b01284dbbf064f06a12a1bc4fda785112d129777d9be379aad2c"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let positive := fun (d : ℕ) (A : Matrix (Fin d) (Fin d) ℂ) =>\n    (∀ i j, A i j = star (A j i)) ∧\n      ∀ v : Fin d → ℂ,\n        0 ≤ Complex.re (Finset.sum Finset.univ (fun i =>\n          star (v i) * Finset.sum Finset.univ (fun j => A i j * v j)))\n  let povm := fun (d : ℕ) (E : ZMod 3 → Matrix (Fin d) (Fin d) ℂ) =>\n    (∀ b, positive d (E b)) ∧\n      Finset.sum Finset.univ E = (1 : Matrix (Fin d) (Fin d) ℂ)\n  let fibreSum := fun (d : ℕ) (ρ : ZMod 3 × ZMod 3 → Matrix (Fin d) (Fin d) ℂ)\n      (a k : ZMod 3) =>\n    Finset.sum ((Finset.univ : Finset (ZMod 3 × ZMod 3)).filter\n      (fun x => x.1 + a * x.2 = k)) ρ\n  let score := fun (d : ℕ) (ρ : ZMod 3 × ZMod 3 → Matrix (Fin d) (Fin d) ℂ)\n      (E₁ E₂ : ZMod 3 → Matrix (Fin d) (Fin d) ℂ) =>\n    (1 / 18 : ℝ) * Finset.sum Finset.univ (fun x =>\n      Complex.re (Matrix.trace (ρ x * E₁ x.1)) +\n      Complex.re (Matrix.trace (ρ x * E₂ x.2)))\n  let feasibleScores : Set ℝ := {s |\n    ∃ (d : ℕ) (ρ : ZMod 3 × ZMod 3 → Matrix (Fin d) (Fin d) ℂ)\n      (E₁ E₂ : ZMod 3 → Matrix (Fin d) (Fin d) ℂ),\n      0 < d ∧\n      (∀ x, positive d (ρ x) ∧ Matrix.trace (ρ x) = 1) ∧\n      povm d E₁ ∧ povm d E₂ ∧\n      (∀ (a k : ZMod 3), (a = 1 ∨ a = 2) →\n        fibreSum d ρ a k = fibreSum d ρ a 0) ∧\n      s = score d ρ E₁ E₂ }\n  ∃ bound : ℝ,\n    (∀ s ∈ feasibleScores, s ≤ bound) ∧\n    ∀ ε : ℝ, 0 < ε → ∃ s ∈ feasibleScores, bound - ε < s\n",
+    "state": "preparing",
+    "target_digest": "2aeef06516383ace3a5d3b80d09cf5908e930af744b5e65f610ad6a2648148a4"
+  },
+  "target_id": "proposition"
+}

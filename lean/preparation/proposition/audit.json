@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The quadratic form is zero at the zero vector and may vanish on nonzero vectors. The source permits semidefinite operators and does not require strictly positive eigenvalues.",
+      "clause": "hermitian-positivity",
+      "conclusion": "The local operator predicate agrees with the Hermitian positive semidefinite requirement for preparations and effects in Definition Five.",
+      "definitions": "The entry condition equates each entry with the conjugate of its transposed entry. The double sum is the vector adjoint times the matrix times the vector.",
+      "dependencies": "The predicate is used by the measurement definition and by the trace-one preparation condition. Both uses correspond to the same operator property in the source.",
+      "hypotheses": "The tested operator is a square complex matrix. Hermitian symmetry makes its quadratic form real, so the real-part inequality checks ordinary positive semidefiniteness.",
+      "nonvacuity": "The identity matrix is Hermitian, and its quadratic form is the sum of the squared absolute values of the vector coordinates.",
+      "quantifiers": "Hermitian symmetry is checked for every pair of matrix indices. The quadratic inequality applies to every vector of complex coordinates in the shared dimension.",
+      "scope_and_credit": "The quadratic form is a matrix presentation of the operator positivity assumed in the source paper’s general quantum model.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Dimension one admits a scalar density matrix. Dimension zero is explicitly excluded. Rank-one and rank-deficient trace-one states are included in positive dimensions.",
+      "clause": "density-preparations",
+      "conclusion": "The preparation family is admitted to the feasible set after its density, measurement, and equivalence conditions hold. Arbitrary density matrices include preparations of every allowed rank.",
+      "definitions": "The local positivity test combines entrywise Hermitian symmetry with nonnegative quadratic forms for all complex vectors. This is the positive semidefinite condition in Definition Five.",
+      "dependencies": "The positivity definition occurs on Lean lines four through eight and is used at line twenty-five. Equation Eight in Definition Five requires unit trace.",
+      "hypotheses": "Each preparation obeys the positivity test and the trace-one equation. Both constraints apply to all nine preparations in the same dimension.",
+      "nonvacuity": "The constant scalar-one preparation family in dimension one satisfies Hermitian positivity and unit trace at every input.",
+      "quantifiers": "A model has one positive dimension and one preparation for each of the nine ordered trit pairs. The upper-bound condition ranges over scores in every such dimension.",
+      "scope_and_credit": "The density-operator model follows the four authors of the source paper. Its mixed preparation scope is the one relevant to their footnote-seven question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero effects and nonprojective effects are allowed whenever all effects remain positive semidefinite and their sum is the identity.",
+      "clause": "two-povms",
+      "conclusion": "The local measurement predicate is imposed on both families in the feasible-score set, giving the two measurements used in the manuscript.",
+      "definitions": "A measurement is a family of three effects on the same complex matrix space. Its effect sum is the identity matrix.",
+      "dependencies": "Equation Nine supplies the completeness equation and Definition Five supplies positivity. Lean line twenty-six applies the predicate to both settings.",
+      "hypotheses": "Each effect is Hermitian positive semidefinite and completeness is checked separately for the first and the second setting.",
+      "nonvacuity": "In dimension one each of the two measurements may use one third of the identity for each of its three effects.",
+      "quantifiers": "The two setting families are independently chosen. Within each family the positivity test ranges over every trit outcome.",
+      "scope_and_credit": "The two settings come from the communication game, and the use of general positive operator-valued measures follows the paper’s quantum model.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero-residue case is reflexive. The coefficient two represents subtraction of the second trit modulo three. No fibre is empty and the two coefficients are checked separately.",
+      "clause": "preparation-equivalences",
+      "conclusion": "Equality to the zero-residue sum is equivalent to pairwise equality of the three normalized mixtures. The common one-third factor cancels because all fibres have size three.",
+      "definitions": "The filter implements the first input plus the coefficient times the second input in the trit ring. Each fibre contains one first input for each of the three second inputs.",
+      "dependencies": "Definition One and Equation Ten supply the general mixture formalism. Page seven specifies the two sums, and Lean lines twelve through fifteen implement their fibres.",
+      "hypotheses": "Each of the two partitions imposes equality of its three uniform mixtures of density operators, as required by Equation Ten.",
+      "nonvacuity": "When the preparations are all equal, each fibre sum comprises three copies of the common state, so both equivalences hold.",
+      "quantifiers": "For each of the two nonzero coefficients and every trit residue, the filtered sum is equal to the sum for residue zero at the same coefficient.",
+      "scope_and_credit": "These are the two operational equivalences described for the HTMB scenario by the source authors on page seven.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A zero effect contributes zero. The average uses the same denominator in every positive dimension because the number of pairs and settings is fixed.",
+      "clause": "born-average",
+      "conclusion": "The real-part operation returns the real Born probability in each term. Dividing the sum of eighteen terms by eighteen matches the score in Equation Thirty-Three.",
+      "definitions": "The score averages the Born traces for the first measurement at the first input and the second measurement at the second input.",
+      "dependencies": "The Born rule on page four supplies the trace formula. Equation Thirty-Three uses the probability of the outcome equal to the requested input coordinate.",
+      "hypotheses": "The model uses uniformly drawn input pairs and a uniformly requested coordinate. The traces are real by Hermiticity of states and effects and by cyclicity.",
+      "nonvacuity": "The constant scalar model with each effect one third gives one third for each Born term and hence one third for the score.",
+      "quantifiers": "The outer sum runs over every ordered input pair. For each pair exactly one correct-outcome term from each of the two settings is included.",
+      "scope_and_credit": "The score is the success probability of the game credited to Hameedi, Tavakoli, Marques, and Bourennane. The source authors use it in their tight-bound question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "No dimension cutoff is imposed. An individual score may equal the candidate, and a dimension-one score is included among the scores to be bounded.",
+      "clause": "global-upper-bound",
+      "conclusion": "Every feasible score is less than or equal to the same candidate. This is the universal upper half of the tight-bound certificate.",
+      "definitions": "The feasible set consists exactly of scores produced by some positive finite-dimensional model meeting the recorded positivity, trace, completeness, and mixture conditions.",
+      "dependencies": "The feasible set definition on Lean lines twenty-one through twenty-nine supplies the domain. The second conjunct certifies that the upper bound is least.",
+      "hypotheses": "A real number enters this comparison only when realized by a feasible model. Rank-one preparations remain admissible alongside all other density matrices.",
+      "nonvacuity": "The dimension-one model provides a feasible score and all scores are at most one by Born normalization, so the set under comparison is nonempty and bounded above.",
+      "quantifiers": "There is a real candidate and every real score in the feasible set is quantified in the first conjunct. The underlying dimensions, states, and measurements vary with the model.",
+      "scope_and_credit": "Footnote seven asks for the best unrestricted upper bound. The approximate value reported there records the numerical relaxation and carries no exact upper-bound certificate for a specified optimum.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A score at the bound satisfies the approximation inequality for every positive tolerance. The bound can also be approached along models whose dimensions vary.",
+      "clause": "sharpness-and-exact-answer",
+      "conclusion": "The two conjuncts certify the least-upper-bound property. The manuscript also calls for the value to be specified explicitly, which must be verified in the submitted solution.",
+      "definitions": "An upper bound with this approximation property is a least upper bound, because any smaller proposed bound fails for a sufficiently small positive tolerance.",
+      "dependencies": "Both conjuncts share one candidate and one score set. The fixed pure-state result and the reported approximate mixed-state strategy do not provide this exact-value certificate.",
+      "hypotheses": "The score witness for each tolerance must meet the same feasible-set conditions used by the universal upper comparison, and may depend on the tolerance.",
+      "nonvacuity": "The feasible set is nonempty and bounded, so existence of a least upper bound follows from real completeness. Answering the question also requires its explicit exact value.",
+      "quantifiers": "After choosing one real candidate, every positive real tolerance has a feasible score strictly above the candidate minus that tolerance.",
+      "scope_and_credit": "The explicit-value requirement reflects the tight quantum bound requested by Tavakoli, Zambrini Cruzeiro, Uola, and Abbott in footnote seven.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "1fd6892e0be03b3a00371f24111f0a40817f9a324be66785a31a145fb26af18b",
+  "repository": "lean4human/L4H-20261212-004609-1B11-SharpQuantumBoundWithMixedPreparations",
+  "reviewer_operation": "site-review-0X5GCxP6wWcH1rMUyOi4FHC_-R_IyAvzpGu_pdSbP4k",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The fixed source ties the open query in footnote seven to Equation Thirty-Three and the two modular-sum partitions on page seven. Definition Five and the Born rule determine feasible quantum models. The frozen text asks for the exact value and both certificate properties, and Lean expresses the shared candidate, the universal upper comparison, and the feasible approximations. In a general Hilbert-space reading, the nine trace-class states have jointly separable support. Increasing finite-rank projections compress the states and effects. Restoring each state’s missing trace with the same reference density in that finite space is affine, preserves all mixture equalities, and makes each Born term converge. The finite-dimensional supremum therefore gives the same tight bound. The supplied proof of the adjacent pure-state conjecture covers a restricted class of preparations. The reported mixed-state numbers leave the requested exact value open in this evidence.",
+  "source_digest": "3525d6a17c62b01284dbbf064f06a12a1bc4fda785112d129777d9be379aad2c",
+  "target_id": "proposition"
+}
